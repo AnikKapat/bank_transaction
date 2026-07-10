@@ -17,7 +17,14 @@ async function authMiddleware(req, res, next){
 
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        const user = await userModel.findById(decoded.userID);
+        const user = await userModel.findById(decoded.userId);
+
+        if (!user) {
+            return res.status(401).json({
+                message: 'Invalid or expired authentication token, please login again.',
+                status: 'failed'
+            });
+        }
 
         req.user = user;
 
@@ -45,7 +52,7 @@ async function authSystemUserMiddleware(req, res, next){
     try{
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        const user = await userModel.findById(decoded.userID).select('+systemUser');
+        const user = await userModel.findById(decoded.userId).select('+systemUser');
 
         if(!user || !user.systemUser){
             return res.status(403).json({

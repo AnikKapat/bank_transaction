@@ -9,8 +9,8 @@ const transporter = nodemailer.createTransport({
   port: process.env.SMTP_PORT || 587,
   secure: false,
   auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASSWORD
+    user: process.env.SMTP_USER || 'backend.bank@example.com',
+    pass: process.env.SMTP_PASSWORD || 'changeme'
   }
 });
 
@@ -25,7 +25,7 @@ transporter.verify(function(error, success) {
 const sendEmail = async (to, subject, text, html) => {
   try {
     const info = await transporter.sendMail({
-      from: `"Backend Bank" <${EMAIL_USER}>`,
+      from: `"Backend Bank" <${process.env.SMTP_USER || 'backend.bank@example.com'}>`,
       to,
       subject,
       text,

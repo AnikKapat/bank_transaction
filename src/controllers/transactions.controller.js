@@ -125,18 +125,18 @@ async function createTransaction(req, res) {
             account: fromAccount,
             amount: amount,
             transaction: transaction._id,
-            type: "DEBIT"
+            type: "debit"
         } ], { session })
 
-        await (() => {
-            return new Promise((resolve) => setTimeout(resolve, 15 * 1000));
-        })()
+        // await (() => {
+        //     return new Promise((resolve) => setTimeout(resolve, 15 * 1000));
+        // })()
 
         const creditLedgerEntry = await ledgerModel.create([ {
             account: toAccount,
             amount: amount,
             transaction: transaction._id,
-            type: "CREDIT"
+            type: "credit"
         } ], { session })
 
         await transactionModel.findOneAndUpdate(
@@ -158,7 +158,7 @@ async function createTransaction(req, res) {
     /**
      * 10. Send email notification
      */
-    await emailService.sendTransactionEmail(req.user.email, req.user.name, amount, toAccount)
+    await emailService.sendTransactionEmail(req.user.email, req.user.name, amount, fromAccount, toAccount)
 
     return res.status(201).json({
         message: "Transaction completed successfully",
@@ -186,9 +186,15 @@ async function createInitialFundsTransaction(req, res) {
         })
     }
 
-    const fromUserAccount = await accountModel.findOne({
-        user: req.user._id
+   const fromUserAccount = await accountModel.findOne({
+    user: req.user._id
+})
+
+if (!fromUserAccount) {
+    return res.status(500).json({
+        message: "System account not configured"
     })
+}
 
     if (!fromUserAccount) {
         return res.status(400).json({
@@ -208,22 +214,22 @@ async function createInitialFundsTransaction(req, res) {
         status: "PENDING"
     }], { session })) [0]
 
-    const debitLedgerEntry = await ledgerModel.create([ {
-        account: fromUserAccount._id,
-        amount: amount,
-        transaction: transaction._id,
-        type: "DEBIT"
-    } ], { session })
+    // const debitLedgerEntry = await ledgerModel.create([ {
+    //     account: fromUserAccount._id,
+    //     amount: amount,
+    //     transaction: transaction._id,
+    //     type: "debit"
+    // } ], { session })
 
-    await(() => {
-        return new Promise((resolve) => setTimeout(resolve, 15 * 1000));
-    })()
+    // await(() => {
+    //     return new Promise((resolve) => setTimeout(resolve, 15 * 1000));
+    // })()
 
     const creditLedgerEntry = await ledgerModel.create([ {
         account: toAccount,
         amount: amount,
         transaction: transaction._id,
-        type: "CREDIT"
+        type: "credit"
     } ], { session })
 
     // transaction.status = "COMPLETED"

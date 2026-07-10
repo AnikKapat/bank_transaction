@@ -17,10 +17,10 @@ const transactionSchema = new mongoose.Schema({
     status:{
         type: String,
         enum: {
-            values: ['pending', 'completed', 'failed', 'reversed'],
-            message: "Transaction status must be either pending, completed, failed, or reversed"
+            values: ['PENDING', 'COMPLETED', 'FAILED', 'REVERSED'],
+            message: "Transaction status must be either PENDING, COMPLETED, FAILED, or REVERSED"
         },
-        default: 'pending'
+        default: 'PENDING'
     },
     amount:{
         type: Number,

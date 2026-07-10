@@ -5,6 +5,16 @@ const connectToDB = require('./src/config/db');
 const PORT = Number(process.env.PORT) || 5000;
 const HOST = process.env.HOST || '0.0.0.0';
 
+if (!process.env.MONGO_URI) {
+    console.error('MONGO_URI is required to start the server.');
+    process.exit(1);
+}
+
+if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET is required to start the server.');
+    process.exit(1);
+}
+
 process.on('unhandledRejection', (reason) => {
     console.error('Unhandled Promise Rejection:', reason);
 });

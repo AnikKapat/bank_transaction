@@ -15,6 +15,9 @@ async function createAccountController(req, res){
     })
 }
 
+
+
+
 async function getAllAccountsController(req, res) {
     const accounts = await accountModel.find({ user: req.user._id });
 
@@ -25,6 +28,10 @@ async function getAllAccountsController(req, res) {
 
 async function getAccountBalanceController(req, res) {
     const { accountId } = req.params;
+    console.log("accountId =", accountId);
+console.log("typeof =", typeof accountId);
+console.log("length =", accountId.length);
+console.log([...accountId]);
 
     const account = await accountModel.findOne({ _id: accountId, user: req.user._id });
 

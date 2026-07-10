@@ -13,6 +13,6 @@ transactionRoutes.post("/", authMiddleware, transactionController.createTransact
 // POST /api/transactions/system/inital-funds
 // create initial funds for the system account
 
-transactionRoutes.post("/system/inital-funds", authMiddleware, transactionController.createInitialFundsTransaction);
+transactionRoutes.post("/system/initial-funds", authMiddleware, transactionController.createInitialFundsTransaction);
 
 module.exports = transactionRoutes;
